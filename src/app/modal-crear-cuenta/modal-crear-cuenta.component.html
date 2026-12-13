@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Crear cuenta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [disabled]="guardando" (click)="cancelar()">Cancelar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #formulario="ngForm" (ngSubmit)="crearCuenta()">
+    <ion-input label="Cédula" label-placement="floating" name="cedula"
+      [(ngModel)]="cedula" inputmode="numeric" pattern="[0-9]{1,12}" maxlength="12" required></ion-input>
+    <ion-input label="Nombre" label-placement="floating" name="nombre"
+      [(ngModel)]="nombre" autocomplete="given-name" maxlength="200" required></ion-input>
+    <ion-input label="Apellido" label-placement="floating" name="apellido"
+      [(ngModel)]="apellido" autocomplete="family-name" maxlength="200" required></ion-input>
+    <ion-input label="Correo" label-placement="floating" name="correo" type="email"
+      [(ngModel)]="correo" autocomplete="email" maxlength="100" email required></ion-input>
+    <ion-input label="Clave" label-placement="floating" name="clave" type="password"
+      [(ngModel)]="clave" autocomplete="new-password" maxlength="45" required></ion-input>
+    <ion-button type="submit" expand="block" color="success"
+      [disabled]="guardando || formulario.invalid">Crear cuenta</ion-button>
+  </form>
+</ion-content>
